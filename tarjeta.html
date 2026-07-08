@@ -243,9 +243,8 @@
                     document.getElementById('previewFirmaSocio').style.display = 'none';
                 }
 
-                const urlTarjeta = window.location.href;
-                document.getElementById('qr-space').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlTarjeta)}" alt="QR de acceso">`;
-
+                const dniLimpio = socio.dni ? socio.dni.trim() : '';
+document.getElementById('qr-space').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(dniLimpio)}" alt="QR de acceso">`;
                 let pagadoValido = socio.pago_realizado;
                 if (socio.hora_pago) {
                     const hPago = new Date(socio.hora_pago);
